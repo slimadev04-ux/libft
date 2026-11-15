@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 char	*ft_strtrim(char const *s1, char const *set)
@@ -28,16 +27,16 @@ char	*ft_strtrim(char const *s1, char const *set)
 	return (ft_substr(s1, inicio, fim - inicio));
 }
 
-#ifdef FT_STRTRIM_TEST
-int	main(void)
-{
-	char	*result;
+//#include <stdio.h>
 
-	result = ft_strtrim("  x hello world x  ", " x");
-	if (result == NULL)
-		return (1);
-	printf("%s\n", result);
-	free(result);
-	return (0);
-}
-#endif
+//int	main(void)
+//{
+//	char	*result;
+
+//	result = ft_strtrim("  x hello world x  ", " x");
+//	if (result == NULL)
+//		return (1);
+//	printf("%s\n", result);
+//	free(result);
+//	return (0);
+//}
