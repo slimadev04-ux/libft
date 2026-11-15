@@ -6,7 +6,7 @@
 #    By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/06 12:21:32 by sabrinalima       #+#    #+#              #
-#    Updated: 2026/11/11 11:32:51 by sabrinalima      ###   ########.fr        #
+#    Updated: 2026/11/11 13:00:44 by sabrinalima      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -37,7 +37,8 @@ SRC = ft_isalpha \
 	ft_atoi \
 	ft_calloc \
 	ft_strdup \
-	ft_substr 
+	ft_substr \
+	ft_strjoin
 
 SRCS = $(addsuffix .c, $(SRC))
 BONUS_SRCS = $(addsuffix .c, $(BONUS_SRC))

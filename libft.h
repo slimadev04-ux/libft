@@ -6,7 +6,7 @@
 /*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/06 12:21:25 by sabrinalima       #+#    #+#             */
-/*   Updated: 2026/11/11 12:04:18 by sabrinalima      ###   ########.fr       */
+/*   Updated: 2026/11/11 13:00:35 by sabrinalima      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,6 @@ int	ft_atoi(const char *nptr);
 void	*ft_calloc(size_t nmemb, size_t size);
 char	*ft_strdup(const char *s);
 char *ft_substr(char const *s, unsigned int start, size_t len);
-
+char *ft_strjoin(char const *s1, char const *s2);
 
 #endif

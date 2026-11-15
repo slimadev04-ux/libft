@@ -6,41 +6,50 @@
 /*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 12:22:31 by sabrinalima       #+#    #+#             */
-/*   Updated: 2026/11/11 11:34:06 by sabrinalima      ###   ########.fr       */
+/*   Updated: 2026/11/12 10:34:28 by sabrinalima      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
+#include <stdio.h>
 #include "libft.h"
 
-char *ft_substr(char const *s, unsigned int start, size_t len)
+char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	char	*newstr;
 	size_t	original_len;
-	size_t	copyoriginal_len;
+	size_t	copy_len;
 
+	if (s == NULL)
+		return (NULL);
 	original_len = ft_strlen(s);
 	if (start >= original_len)
+	{
+		newstr = malloc(1);
+		if (newstr == NULL)
+			return (NULL);
+		newstr[0] = '\0';
 		return (newstr);
-	newstr = malloc(1);
-	if (newstr ==  NULL)
+	}
+	copy_len = original_len - start;
+	if (len < copy_len)
+		copy_len = len;
+	newstr = malloc(copy_len + 1);
+	if (newstr == NULL)
 		return (NULL);
-	newstr[0] = '\0';
-	copyoriginal_len = original_len - start;
-	if (len < copyoriginal_len)
-		copyoriginal_len = len;
-	malloc(copyoriginal_len + 1);
-	ft_memcpy(newstr, s + start, copyoriginal_len);
+	ft_memcpy(newstr, s + start, copy_len);
+	newstr[copy_len] = '\0';
+	return (newstr);
 }
 
-#include <stdio.h>
+// int	main(void)
+// {
+// 	char	*result;
 
-int	main(void)
-{
-	char	*substr;
-
-	substr = ft_substr("42 Lisboa", 3, 6);
-	printf("Substring: %s\n", substr);
-	free(substr);
-	return (0);
-}
+// 	result = ft_substr("hello world", 6, 5);
+// 	if (result == NULL)
+// 		return (1);
+// 	printf("%s\n", result);
+// 	free(result);
+// 	return (0);
+// }
