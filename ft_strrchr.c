@@ -16,18 +16,23 @@ char	*ft_strrchr(const char *s, int c)
 {
 	size_t	i;
 	char	*result;
+	unsigned char uc;
+	unsigned char si;
 
 	i = 0;
 	result = NULL;
-	while (s[i] != '\0')
+	uc = (unsigned char) c;
+	while (s[i])
 	{
-		if (s[i] == c)
+		si = (unsigned char) s[i]; 
+		if (si == uc)
 		{
 			result = (char *)&s[i];
 		}
 		i++;
 	}
-	if (s[i] == c)
+	si = (unsigned char) s[i]; 
+	if (si == uc)
 		result = (char *)&s[i];
 	return (result);
 }

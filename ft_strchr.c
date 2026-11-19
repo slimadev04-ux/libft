@@ -15,15 +15,20 @@
 char	*ft_strchr(const char *s, int c)
 {
 	size_t	i;
+	unsigned char uc;
+	unsigned char si;
 
 	i = 0;
+	uc = (unsigned char) c;
 	while (s[i] != '\0')
 	{
-		if (s[i] == c)
+		si = (unsigned char) s[i];
+		if (si == uc)
 			return ((char *)&s[i]);
 		i++;
 	}
-	if (s[i] == c)
+	si = (unsigned char) s[i];
+	if (si == uc)
 		return ((char *)&s[i]);
 	return (NULL);
 }
