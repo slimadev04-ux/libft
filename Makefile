@@ -6,7 +6,7 @@
 #    By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/06 12:21:32 by sabrinalima       #+#    #+#              #
-#    Updated: 2026/11/11 13:00:44 by sabrinalima      ###   ########.fr        #
+#    Updated: 2026/11/18 12:59:16 by sabrinalima      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,21 +38,39 @@ SRC = ft_isalpha \
 	ft_calloc \
 	ft_strdup \
 	ft_substr \
-	ft_strjoin
-
+	ft_strjoin \
+	ft_strtrim \
+	ft_split \
+	ft_itoa \
+	ft_strmapi \
+	ft_striteri \
+	ft_putchar_fd \
+	ft_putstr_fd \
+	ft_putendl_fd \
+	ft_putnbr_fd \
+	ft_lstnew \
+	ft_lstadd_front \
+	ft_lstsize \
+	ft_lstlast \
+	ft_lstadd_back \
+	ft_lstdelone \
+	ft_lstclear \
+	ft_lstiter \
+	ft_lstmap
+	
 SRCS = $(addsuffix .c, $(SRC))
-BONUS_SRCS = $(addsuffix .c, $(BONUS_SRC))
+OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(SRCS:.c=.o)
-	$(AR) $(NAME) $(SRCS:.c=.o)
+$(NAME): $(OBJS)
+	$(AR) $(NAME) $(OBJS)
 
 %.o: %.c
 	$(CC) $(CFLAGS) $< -o $@
 
 clean:
-	rm -f $(SRCS:.c=.o) $(BONUS_SRCS:.c=.o)
+	rm -f $(SRCS:.c=.o)
 
 fclean: clean
 	rm -f $(NAME)

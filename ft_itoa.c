@@ -12,7 +12,6 @@
 
 #include "libft.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 static	int	count_digits(long n)
 {
