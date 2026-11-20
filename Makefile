@@ -6,13 +6,13 @@
 #    By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/06 12:21:32 by sabrinalima       #+#    #+#              #
-#    Updated: 2026/11/18 12:59:16 by sabrinalima      ###   ########.fr        #
+#    Updated: 2026/11/20 13:34:12 by sabrinalima      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = libft.a
 CC = gcc
-CFLAGS = -Wall -Werror -Wextra -c
+CFLAGS = -Wall -Werror -Wextra 
 AR = ar rcs
 SRC = ft_isalpha \
 	ft_isdigit \
@@ -67,7 +67,9 @@ $(NAME): $(OBJS)
 	$(AR) $(NAME) $(OBJS)
 
 %.o: %.c
-	$(CC) $(CFLAGS) $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
+
+bonus: $(NAME)
 
 clean:
 	rm -f $(SRCS:.c=.o)
@@ -77,4 +79,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all bonus clean fclean re

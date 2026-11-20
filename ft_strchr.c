@@ -6,7 +6,7 @@
 /*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 14:45:04 by sabrinalima       #+#    #+#             */
-/*   Updated: 2026/11/10 12:02:41 by sabrinalima      ###   ########.fr       */
+/*   Updated: 2026/11/20 13:58:19 by sabrinalima      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 char	*ft_strchr(const char *s, int c)
 {
-	size_t	i;
-	unsigned char uc;
-	unsigned char si;
+	size_t			i;
+	unsigned char	uc;
+	unsigned char	si;
 
 	i = 0;
 	uc = (unsigned char) c;

@@ -6,7 +6,7 @@
 /*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 21:06:33 by sabrinalima       #+#    #+#             */
-/*   Updated: 2026/11/10 12:02:41 by sabrinalima      ###   ########.fr       */
+/*   Updated: 2026/11/20 13:13:32 by sabrinalima      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,25 +14,23 @@
 
 char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
-	size_t	len_little;
-	size_t	len_big;
-	size_t	len_cmp;
+	size_t	i;
+	size_t	j;
 
-	len_little = ft_strlen(little);
-	len_big = 0;
-	if (len_little == 0)
+	i = 0;
+	if (little[0] == '\0')
 		return ((char *)big);
-	if (len < len_little)
-		return (NULL);
-	while (len_big <= len - len_little && big[len_big] != '\0')
+	while (i < len && big[i])
 	{
-		len_cmp = 0;
-		while (len_cmp < len_little && big[len_big + len_cmp] != '\0'
-			&& big[len_big + len_cmp] == little[len_cmp])
-			len_cmp++;
-		if (len_cmp == len_little)
-			return ((char *)&big[len_big]);
-		len_big++;
+		j = 0;
+		while (i + j < len && big[i + j] != '\0'
+			&& big[i + j] == little[j])
+		{
+			if (little[j + 1] == '\0')
+				return ((char *)&big[i]);
+			j++;
+		}
+		i++;
 	}
 	return (NULL);
 }
