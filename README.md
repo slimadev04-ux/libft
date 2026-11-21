@@ -1,4 +1,4 @@
-*Este projeto foi desenvolvido no âmbito do currículo da 42 por sabsilva*
+*This project has been created as part of the 42 curriculum by sabsilva.*
 
 # Libft
 
@@ -180,4 +180,3 @@ As partes mais desafiantes nem sempre foram escrever as próprias funções, mas
 O Bonus das listas ligadas foi especialmente útil, porque reuniu vários dos conceitos trabalhados na parte obrigatória do projeto.
 
 Ainda tenho muito para aprender sobre C, mas concluir a Libft deu-me uma base mais sólida e mais confiança para avançar para os próximos projetos da 42.
-
