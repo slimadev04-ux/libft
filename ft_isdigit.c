@@ -1,26 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putchar_fd.c                                    :+:      :+:    :+:   */
+/*   ft_isdigit.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/16 10:46:02 by sabrinalima       #+#    #+#             */
-/*   Updated: 2026/11/28 17:34:26 by sabrinalima      ###   ########.fr       */
+/*   Created: 2026/10/06 14:21:18 by sabrinalima       #+#    #+#             */
+/*   Updated: 2026/11/10 11:27:50 by sabrinalima      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
-
-int	ft_putchar_fd(char c, int fd)
+int	ft_isdigit(int c)
 {
-	return (write(fd, &c, 1));
+	if (c >= '0' && c <= '9')
+		return (1);
+	return (0);
 }
 
-// int main(void)
-// {
-//     ft_putchar_fd('A', 1);
-//     ft_putchar_fd('\n', 1);
-//     ft_putchar_fd('B', 2);
-//     return (0);
-// }
+/*
+int	main(void)
+{
+	printf("%d
+", ft_isdigit('5'));
+	printf("%d
+", ft_isdigit('a'));
+	return (0);
+}
+*/

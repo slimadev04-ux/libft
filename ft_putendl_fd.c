@@ -1,31 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_unsignedhexa_fd.c                               :+:      :+:    :+:   */
+/*   ft_putendl_fd.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/28 14:56:29 by sabrinalima       #+#    #+#             */
-/*   Updated: 2026/11/28 17:34:49 by sabrinalima      ###   ########.fr       */
+/*   Created: 2026/11/16 11:14:14 by sabrinalima       #+#    #+#             */
+/*   Updated: 2026/11/16 12:14:23 by sabrinalima      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "libft.h"
 
-int	ft_unsignedhexa(unsigned int n, int fd, int upper)
+void	ft_putendl_fd(char *s, int fd)
 {
-	char *hex;
-	int	count;
-	
-	count = 0;
-	if (upper == 1)
-		hex = "0123456789ABCDEF";
-	else
-		hex = "0123456789abcdef";
-	if (n >= 16)
+	if (s != NULL)
 	{
-		count += ft_unsignedhexa(n / 16, fd, upper);
+		ft_putstr_fd(s, fd);
+		ft_putchar_fd('\n', fd);
 	}
-	count += ft_putchar_fd(hex[n % 16], fd);
-	return (count);
 }
+
+// int	main()
+// {
+// 	ft_putendl_fd("Olá, 42!", 1);
+// 	ft_putendl_fd("Segunda linha", 1);
+// 	ft_putendl_fd(NULL, 1);
+// 	return (0);
+// }

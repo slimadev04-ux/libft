@@ -1,38 +1,45 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putstr_fd.c                                     :+:      :+:    :+:   */
+/*   ft_striteri.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/16 11:02:41 by sabrinalima       #+#    #+#             */
-/*   Updated: 2026/11/28 17:34:41 by sabrinalima      ###   ########.fr       */
+/*   Created: 2026/11/15 16:46:47 by sabsilva          #+#    #+#             */
+/*   Updated: 2026/11/16 12:14:02 by sabrinalima      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "libft.h"
 
-int	ft_putstr_fd(char *s, int fd)
+void	ft_striteri(char *s, void (*f)(unsigned int, char *))
 {
-	int	count;
-	int	i;
+	unsigned int	i;
 
 	i = 0;
-	count = 0;
-	if (s == NULL)
-		return (write(fd, "(null)", 6));
+	if (!s || !f)
+		return ;
 	while (s[i])
 	{
-		write(fd, &s[i], 1);
+		f(i, &s[i]);
 		i++;
-		count++;
 	}
-	return (count);
 }
+
+// #include <stdio.h>
+
+// static void	to_uppercase(unsigned int index, char *c)
+// {
+// 	(void)index;
+// 	*c = ft_toupper(*c);
+// }
+
 // int	main(void)
 // {
-// 	ft_putstr_fd("Ola, tudo bem?!\n", 1);
-// 	ft_putstr_fd("Mensagem de erro\n", 2);
-// 	ft_putstr_fd(NULL, 1);
+// 	char	text[] = "libft";
+
+// 	printf("Before: %s\n", text);
+// 	ft_striteri(text, to_uppercase);
+// 	printf("After:  %s\n", text);
 // 	return (0);
 // }
