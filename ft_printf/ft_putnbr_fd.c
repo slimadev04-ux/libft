@@ -6,30 +6,39 @@
 /*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:33:03 by sabrinalima       #+#    #+#             */
-/*   Updated: 2026/11/16 12:13:26 by sabrinalima      ###   ########.fr       */
+/*   Updated: 2026/11/28 17:34:32 by sabrinalima      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
-static void	putnbr(long num, int fd)
+static int	putnbr(long num, int fd)
 {
+	int	count;
+
+	count = 0;
 	if (num / 10 != 0)
-		putnbr(num / 10, fd);
+		count += putnbr(num / 10, fd);
+	count++;
 	ft_putchar_fd((num % 10) + '0', fd);
+	return (count);
 }
 
-void	ft_putnbr_fd(int n, int fd)
+int	ft_putnbr_fd(int n, int fd)
 {
 	long	num;
+	int	count;
 
 	num = n;
+	count = 0;
 	if (num < 0)
 	{
 		ft_putchar_fd('-', fd);
 		num = -num;
+		count++;
 	}
-	putnbr(num, fd);
+	count += putnbr(num, fd);
+	return (count);
 }
 
 // #include <limits.h>
