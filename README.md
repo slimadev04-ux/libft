@@ -1,60 +1,101 @@
-*This project has been created as part of the 42 curriculum by sabsilva.*
+*Este projeto foi desenvolvido no âmbito do currículo da 42 por sabsilva.*
 
 # Libft
 
-## Descrição
+<p align="center">
+  <img src="https://img.shields.io/badge/42-Libft-000000?logo=42&logoColor=white" alt="42 Libft">
+  <img src="https://img.shields.io/badge/Linguagem-C-blue.svg" alt="Linguagem C">
+  <img src="https://img.shields.io/badge/Estado-Concluído-success.svg" alt="Estado Concluído">
+</p>
 
-A Libft é um dos primeiros projetos do currículo da 42. O principal objetivo desse projeto é criar a minha própria biblioteca em C, reimplementando várias funções da biblioteca padrão da linguagem e desenvolvendo funções adicionais que serão úteis nos projetos seguintes.
+<p align="center">
+  <strong>A minha própria biblioteca de funções em C</strong>
+</p>
 
-A ideia deste projeto é compreender o que acontece por trás de funções que utilizamos frequentemente em C, em vez de depender apenas da biblioteca padrão. É também uma oportunidade para praticar a gestão de memória, os ponteiros, as strings, as estruturas de dados e a alocação dinâmica de memória.
+<p align="center">
+  Reimplementação de funções da biblioteca padrão de C e desenvolvimento de funções adicionais, incluindo operações sobre listas ligadas.
+</p>
 
-Ao longo do projeto, implementei funções relacionadas com caracteres, strings, operações de memória, conversões, file descriptors e listas ligadas.
+---
 
-O resultado final é uma biblioteca estática chamada `libft.a`, que pode ser reutilizada em outros projetos em C.
+## 📖 Sobre o Projeto
 
-Este projeto ajudou-me a construir uma base mais sólida na linguagem C, especialmente no que diz respeito à utilização de ponteiros, à alocação de memória e à compreensão do funcionamento interno das funções.
+A **Libft** é um dos primeiros projetos do currículo da 42. O seu principal objetivo é desenvolver uma biblioteca própria em C, recriando várias funções da biblioteca padrão da linguagem e implementando funções adicionais que serão úteis nos projetos seguintes.
 
-## Estrutura do projeto
+A ideia é compreender o funcionamento interno de funções frequentemente utilizadas em C, em vez de depender exclusivamente da biblioteca padrão. É também uma oportunidade para aprofundar conhecimentos sobre gestão de memória, ponteiros, strings, estruturas de dados e alocação dinâmica.
 
-O projeto está organizado em três grupos principais:
-**Parte 1 – Funções da Libc:** recriação de funções da biblioteca padrão de C.
-**Parte 2 – Funções adicionais:** implementação de funções úteis que complementam as funções originais da biblioteca.
-**Bonus – Listas ligadas:** criação e gestão de listas ligadas através de estruturas e ponteiros.
+Ao longo do projeto, foram implementadas funções relacionadas com:
 
-O ficheiro `libft.h` contém os protótipos das funções, os includes necessários e a definição da estrutura utilizada nas listas ligadas.
+- Manipulação de caracteres.
+- Manipulação e processamento de strings.
+- Operações de memória.
+- Conversões de tipos.
+- Escrita em ficheiros através de *file descriptors*.
+- Criação e gestão de listas ligadas.
 
-## Instruções
+O resultado final é uma biblioteca estática denominada `libft.a`, que pode ser reutilizada noutros projetos em C.
+
+Este projeto permitiu construir uma base mais sólida na linguagem, especialmente no que diz respeito à utilização de ponteiros, à alocação de memória e à compreensão do funcionamento interno das funções.
+
+## 📑 Índice
+
+- [Sobre o Projeto](#-sobre-o-projeto)
+- [Estrutura do Projeto](#-estrutura-do-projeto)
+- [Instruções de Utilização](#-instruções-de-utilização)
+  - [Requisitos](#requisitos)
+  - [Compilação](#compilação)
+  - [Comandos do Makefile](#comandos-do-makefile)
+  - [Utilização da Biblioteca](#utilização-da-biblioteca)
+- [Processo de Desenvolvimento e Testes](#-processo-de-desenvolvimento-e-testes)
+- [Recursos e Referências](#-recursos-e-referências)
+- [Utilização de Inteligência Artificial](#-utilização-de-inteligência-artificial)
+- [Considerações Finais](#-considerações-finais)
+- [Autora](#-autora)
+
+## 📁 Estrutura do Projeto
+
+O projeto está dividido em três grupos principais:
+
+| Grupo | Descrição |
+|---|---|
+| **Parte 1 — Funções da Libc** | Reimplementação de funções da biblioteca padrão de C. |
+| **Parte 2 — Funções adicionais** | Desenvolvimento de funções complementares às funções originais da biblioteca. |
+| **Bonus — Listas ligadas** | Criação e gestão de listas ligadas através de estruturas e ponteiros. |
+
+O ficheiro `libft.h` centraliza os protótipos das funções, os *includes* necessários e a definição da estrutura utilizada na implementação das listas ligadas.
+
+## ⚙️ Instruções de Utilização
 
 ### Requisitos
 
-Para compilar esta biblioteca, é necessário ter:
+Para compilar a biblioteca, são necessárias as seguintes ferramentas:
 
-- Um compilador de C, como `gcc` ou `clang` para traduzir o código para máquina.
-- `make` para automatizar de compilar.
-- As bibliotecas de desenvolvimento padrão de C.
+- **GCC ou Clang:** compilador responsável por traduzir o código C.
+- **Make:** ferramenta utilizada para automatizar o processo de compilação.
+- **Ambiente de desenvolvimento C:** com as bibliotecas e ferramentas padrão necessárias.
 
 ### Compilação
 
-Clonar o repositório:
+Começa por clonar o repositório:
 
 ```bash
 git clone <repository_url>
 cd libft
 ```
 
-Compilar a biblioteca:
+Compila a biblioteca através do comando:
 
 ```bash
 make
 ```
 
-O Makefile compila os ficheiros fonte utilizando as seguintes flags:
+O Makefile utiliza as seguintes flags de compilação:
 
 ```bash
--Wall -Werror -Wextra
+-Wall -Wextra -Werror
 ```
 
-Estas flags ativam os avisos do compilador e tratam-nos como erros, ajudando a identificar problemas durante a compilação.
+Estas opções ativam os avisos do compilador e tratam-nos como erros, ajudando a identificar e corrigir possíveis problemas durante o desenvolvimento.
 
 Os ficheiros objeto gerados são reunidos numa biblioteca estática:
 
@@ -62,121 +103,153 @@ Os ficheiros objeto gerados são reunidos numa biblioteca estática:
 libft.a
 ```
 
-Nesta versão do meu Makefile, o comando `make` compila tanto as funções obrigatórias como as funções Bonus das listas ligadas.
+Nesta versão do Makefile, o comando `make` compila tanto as funções obrigatórias como as funções Bonus relativas às listas ligadas.
 
 ### Comandos do Makefile
 
 | Comando | Descrição |
 |---|---|
-| `make` | Compila a biblioteca e cria o ficheiro `libft.a`. |
+| `make` | Compila a biblioteca e gera `libft.a`. |
 | `make clean` | Remove os ficheiros objeto (`.o`). |
-| `make fclean` | Remove os ficheiros objeto e a biblioteca. |
-| `make re` | Faz uma compilação completa de novo. |
+| `make fclean` | Remove os ficheiros objeto e a biblioteca compilada. |
+| `make re` | Limpa os ficheiros gerados e recompila o projeto. |
 
-### Utilização da biblioteca noutro projeto
+### Utilização da Biblioteca
 
-Para utilizar a Libft noutro projeto em C, basta incluir o ficheiro header:
+A Libft pode ser integrada noutros projetos em C através da inclusão do respetivo cabeçalho:
 
 ```c
 #include "libft.h"
 ```
 
-Depois, compilar os ficheiros do projeto juntamente com a biblioteca:
-cc -Wall -Wextra -Werror main.c -L. -lft -I. -o program
+Depois, compila o teu programa ligando-o à biblioteca:
 
-E executa: 
-./program
+```bash
+cc -Wall -Wextra -Werror main.c -L. -lft -I. -o programa
+```
 
-A Libft é uma biblioteca e não uma aplicação independente, por isso não tem uma função main própria. As suas funções são chamadas a partir de outros programas em C.
+Executa o programa:
 
-**Meu processo de desenvolvimento e testes**
+```bash
+./programa
+```
 
-Abordei este projeto trabalhando numa função de cada vez. Em vez de tentar escrever a biblioteca inteira de uma só vez, concentrei-me em compreender cada função antes de avançar para a seguinte.
+A Libft é uma biblioteca e não uma aplicação independente, pelo que não possui uma função `main()` própria. As suas funções são utilizadas por outros programas em C através da inclusão do cabeçalho e da ligação à biblioteca compilada.
 
-O meu método de trabalho baseou-se nos seguintes passos:
+## 🧪 Processo de Desenvolvimento e Testes
 
-Compreender o objetivo da função. Comecei por ler o seu protótipo e perceber o que deveria receber, o que deveria devolver e qual era o comportamento esperado.
+O desenvolvimento deste projeto foi realizado de forma gradual, trabalhando numa função de cada vez. Em vez de tentar implementar toda a biblioteca de uma só vez, procurei compreender o objetivo e o funcionamento de cada função antes de avançar para a seguinte.
 
-Estudar o comportamento original. Consultei a documentação, assistir videos e exemplos para compreender como funcionava a função original em C, utilizei a IA para entender com a funçao funcionava quando nao conseguia entender sozinha incluindo os seus valores de retorno e situações especiais.
+A minha metodologia de trabalho baseou-se nas seguintes etapas:
 
-Pensar na lógica antes de programar. Procurei dividir o problema em passos mais pequenos e perceber que operações eram necessárias antes de começar a implementação.
+**1. Compreender o objetivo da função**
 
-Implementar a função por mim própria. Escrevi o código e procurei compreender cada variável, condição, ciclo, ponteiro e operação de memória utilizada.
+Comecei por analisar o protótipo e identificar os parâmetros recebidos, o valor devolvido e o comportamento esperado.
 
-Compilar com flags rigorosas. Utilizei -Wall -Wextra -Werror para identificar avisos e erros de compilação desde o início.
+**2. Estudar o comportamento original**
 
-Testar as funções individualmente. Criei pequenos programas de teste para verificar o comportamento de cada função. Desta forma, tornou-se mais fácil identificar erros sem ter de analisar a biblioteca inteira ao mesmo tempo.
+Consultei documentação, vídeos e exemplos para compreender o funcionamento das funções originais da linguagem C. Quando surgiam dúvidas, recorri também à Inteligência Artificial para esclarecer conceitos e compreender situações específicas.
 
-Testar diferentes situações. Sempre que possível, verifiquei casos normais, strings vazias, ponteiros NULL quando aplicável, comprimentos iguais a zero, elementos únicos e outros casos limite.
+**3. Planear a lógica antes da implementação**
 
-Verificar as dependências. Algumas funções dependem de outras funções da Libft. Quando as testava individualmente, incluía também os ficheiros fonte necessários no comando de compilação.
+Procurei dividir cada problema em etapas mais pequenas, identificando as operações necessárias antes de começar a escrever o código.
 
-Rever e corrigir a implementação. Quando alguma coisa não funcionava, voltava à lógica, verificava as operações com ponteiros e a gestão de memória, e voltava a testar.
+**4. Implementar as funções autonomamente**
 
-Verificar o código final. Utilizei a Norminette para confirmar que o código respeitava as normas de programação da 42.
+Desenvolvi as implementações procurando compreender cada variável, condição, ciclo, ponteiro e operação de memória utilizada.
 
-Nas funções das listas ligadas, também testei a forma como os nós estavam ligados, como eram atualizados os primeiros e últimos elementos e se a memória alocada era libertada corretamente.
+**5. Compilar com flags rigorosas**
 
-Procurei manter as funções simples e legíveis, respeitando também a regra da 42 que limita cada função a 25 linhas.
+Utilizei `-Wall -Wextra -Werror` para identificar avisos e erros de compilação desde o início do desenvolvimento.
 
-Recursos
+**6. Testar as funções individualmente**
 
-Os seguintes recursos foram úteis para compreender C e o comportamento esperado das funções:
+Criei pequenos programas de teste para verificar o comportamento de cada função, facilitando a identificação e correção de erros.
 
-Subject oficial da Libft da 42: utilizado como principal referência para os requisitos e protótipos das funções.
+**7. Verificar diferentes situações e casos limite**
 
-Linux Manual Pages: https://man7.org/linux/man-pages/
+Sempre que aplicável, testei situações como:
 
-OpenBSD Manual Pages: https://man.openbsd.org/
+- Strings vazias.
+- Ponteiros `NULL`.
+- Comprimentos iguais a zero.
+- Elementos únicos.
+- Diferentes tamanhos de memória.
+- Casos limite relacionados com valores e alocação de memória.
 
-C Reference: https://en.cppreference.com/w/c
+**8. Verificar as dependências entre funções**
 
-GNU C Library Documentation: https://www.gnu.org/software/libc/manual/
+Algumas funções dependem de outras implementações da Libft. Ao testá-las individualmente, incluí também os ficheiros fonte necessários nos comandos de compilação.
 
-GNU Make Manual: https://www.gnu.org/software/make/manual/
+**9. Rever e corrigir as implementações**
 
-Documentação e exemplos de C: https://www.learn-c.org/
+Sempre que surgia um erro, voltava a analisar a lógica, verificava a utilização dos ponteiros e a gestão de memória e repetia os testes.
 
-Utilizei principalmente a documentação para compreender o comportamento esperado das funções, os seus valores de retorno e a forma como lidam com diferentes entradas.
+**10. Verificar as normas da 42**
 
-Utilização de Inteligência Artificial
+Utilizei a **Norminette** para confirmar que o código respeitava as regras de formatação e organização exigidas pela 42.
 
-Utilizei o ChatGPT como ferramenta de apoio à aprendizagem ao longo do projeto.
+Nas funções relacionadas com listas ligadas, dediquei especial atenção à ligação entre os nós, à atualização dos primeiros e últimos elementos e à libertação correta da memória alocada.
 
-O meu principal objetivo foi compreender o código e aprender a implementar as funções por mim própria, em vez de simplesmente copiar soluções já feitas.
+Procurei manter as funções simples, legíveis e organizadas, respeitando também a regra da 42 que limita cada função a 25 linhas.
+
+## 📚 Recursos e Referências
+
+Os seguintes recursos foram importantes para compreender a linguagem C e o comportamento esperado das funções implementadas:
+
+| Recurso | Utilização |
+|---|---|
+| **Enunciado oficial da Libft (42)** | Principal referência para os requisitos e protótipos das funções. |
+| [Linux Manual Pages](https://man7.org/linux/man-pages/) | Consulta do comportamento de funções e chamadas de sistema. |
+| [OpenBSD Manual Pages](https://man.openbsd.org/) | Consulta de documentação e exemplos de funções da biblioteca C. |
+| [C Reference](https://en.cppreference.com/w/c) | Consulta de conceitos e referências da linguagem C. |
+| [GNU C Library Documentation](https://www.gnu.org/software/libc/manual/) | Compreensão do funcionamento das funções da biblioteca padrão. |
+| [GNU Make Manual](https://www.gnu.org/software/make/manual/) | Consulta sobre regras e funcionamento do Makefile. |
+| [Learn-C.org](https://www.learn-c.org/) | Apoio à aprendizagem através de exemplos e exercícios de C. |
+
+A documentação foi utilizada principalmente para compreender o comportamento esperado das funções, os respetivos valores de retorno e a forma como lidam com diferentes entradas.
+
+## 🤖 Utilização de Inteligência Artificial
+
+O **Claude** foi utilizado como ferramenta de apoio à aprendizagem ao longo do projeto.
+
+O principal objetivo foi compreender os conceitos e desenvolver as implementações autonomamente, em vez de simplesmente copiar soluções existentes.
 
 A Inteligência Artificial foi utilizada para:
 
-Explicar conceitos de C de uma forma mais simples, especialmente ponteiros, ponteiros para ponteiros, alocação de memória, estruturas e listas ligadas.
+- Esclarecer conceitos da linguagem C, especialmente ponteiros, ponteiros para ponteiros, alocação de memória, estruturas e listas ligadas.
+- Dividir os requisitos das funções e ajudar a compreender a lógica necessária antes da implementação.
+- Discutir diferentes abordagens e compreender a ordem de determinadas operações.
+- Interpretar erros e avisos do compilador.
+- Analisar partes das implementações e identificar possíveis erros de lógica.
+- Sugerir casos de teste e situações limite.
+- Compreender problemas relacionados com a gestão e libertação de memória.
+- Esclarecer dependências entre funções durante os testes individuais.
+- Rever o Makefile e compreender o funcionamento da compilação, dos ficheiros objeto e das bibliotecas estáticas.
+- Apoiar a organização e estruturação da documentação deste README.
 
-Dividir os requisitos das funções e ajudar-me a compreender a lógica antes da implementação.
+A utilização desta ferramenta foi feita de forma interativa: coloquei questões, experimentei sugestões, comparei resultados, corrigi o código e procurei compreender as razões por detrás de cada alteração.
 
-Discutir diferentes abordagens e explicar porque é que determinadas operações precisam de acontecer por uma ordem específica.
+As implementações foram desenvolvidas e testadas no âmbito do meu próprio processo de aprendizagem. A Inteligência Artificial serviu como recurso complementar, não como substituto da compreensão do código ou da verificação dos resultados.
 
-Ajudar-me a compreender erros e avisos do compilador quando uma função não compilava.
+## 🎯 Considerações Finais
 
-Analisar partes das minhas implementações e identificar possíveis erros de lógica.
+A Libft foi a primeira etapa do Common Core e foi uma das mais importante no meu percurso de aprendizagem na 42. Obrigou-me a abrandar e a compreender conceitos que anteriormente utilizava sem refletir muito sobre o seu funcionamento interno.
 
-Sugerir pequenos casos de teste e situações limite para verificar o comportamento das funções.
+Os maiores desafios nem sempre estiveram na escrita das próprias funções, mas sobretudo na compreensão da gestão de memória, na utilização de ponteiros, no tratamento de falhas de alocação e na garantia de que cada implementação funcionava corretamente em diferentes situações.
 
-Explicar problemas relacionados com a gestão de memória, incluindo quando e como libertar a memória alocada.
+A parte Bonus, dedicada às listas ligadas, foi especialmente importante por reunir vários dos conceitos trabalhados na parte obrigatória do projeto.
 
-Ajudar-me a compreender as dependências entre funções quando as testava individualmente.
+Ainda tenho muito para aprender sobre C, mas concluir a Libft permitiu-me consolidar conhecimentos fundamentais, ganhar confiança na programação e preparar-me melhor para os projetos seguintes da 42.
 
-Rever o Makefile e explicar o funcionamento da compilação, dos ficheiros objeto e das bibliotecas estáticas.
+## 👩‍💻 Autora
 
-Ajudar a organizar a documentação deste README.
+**sabsilva**
 
-Utilizei esta ferramenta de forma interativa: fiz perguntas, experimentei as sugestões, comparei os resultados, corrigi o meu código e procurei compreender as razões por detrás de cada correção.
+Estudante da 42
 
-As implementações foram desenvolvidas e testadas no âmbito do meu próprio processo de aprendizagem. A Inteligência Artificial serviu como recurso de apoio, não como substituto da compreensão do código ou da verificação do resultado final.
+---
 
-Considerações finais
-
-A Libft foi uma etapa importante no meu percurso de aprendizagem na 42. Obrigou-me a abrandar e a compreender coisas que anteriormente utilizava sem pensar muito na forma como funcionavam.
-
-As partes mais desafiantes nem sempre foram escrever as próprias funções, mas sim compreender a memória, acompanhar os ponteiros, lidar com falhas de alocação e garantir que as funções funcionavam corretamente em diferentes situações.
-
-O Bonus das listas ligadas foi especialmente útil, porque reuniu vários dos conceitos trabalhados na parte obrigatória do projeto.
-
-Ainda tenho muito para aprender sobre C, mas concluir a Libft deu-me uma base mais sólida e mais confiança para avançar para os próximos projetos da 42.
+<p align="center">
+  Desenvolvido com ❤️ e C
+</p>
